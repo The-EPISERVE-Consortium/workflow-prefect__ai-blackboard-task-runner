@@ -74,7 +74,7 @@ model__...` string -> `model_image`), `docker_tag` (-> `model_tag`),
 prompt or this list -- never invent an image name.
 
 **Config keys are model-specific -- never guess them.** The source of truth
-is the model card (`fdo.json` in `git_repo`), shown as `parameters` in the
+is the model card (`model-card.json` in `git_repo`), shown as `parameters` in the
 list: a JSON Schema of the config. Before triggering, check your `config`
 object has every key in `parameters.required`, that each value has its
 `type` and sits within `minimum`/`maximum`, and that it has no key outside
@@ -244,7 +244,7 @@ done on the assumption that a step "probably" worked.
 - Never trigger a run speculatively, "to test", or when the prompt did not
   ask for one.
 - Never invent a model image, a config key, or a QID -- read them from
-  `episerve list` output, the model's `fdo.json`/README, or the prompt.
+  `episerve list` output, the model's `model-card.json`/README, or the prompt.
 - Never launch or change a run through Prefect directly (`prefect
   deployment run`, `... flow-run cancel/retry/delete`) -- trigger only via
   `episerve trigger-model-run`, and use Prefect read-only.
