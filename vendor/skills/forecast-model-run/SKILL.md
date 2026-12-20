@@ -130,8 +130,14 @@ first, e.g.
 ## Step 3 -- trigger the run
 
 Treat this like opening a PR: **only** if the prompt explicitly asks for the
-model to be run. It consumes real Kubernetes resources and cannot be undone
-or dry-run -- never fire one speculatively or "to check that it works".
+model to be run. It consumes real Kubernetes resources and cannot be undone;
+never fire one speculatively or "to check that it works".
+
+When supported by both client and API, `episerve run start params.json --dry-run`
+checks a prepared request and run permission without scheduling a job. It needs
+the `runs` right. If the config was not checked, the client exits non-zero; report
+the warnings. This does not check input data, the image or execution. A dry run
+does not authorize starting a real run.
 
 ```bash
 episerve run start '{
